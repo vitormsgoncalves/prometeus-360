@@ -3,31 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Prometeus 360</title>
-<meta name="description" content="Prometeus 360 — gestão de serviços de limpeza: plano de atividades, execução no terreno com fotos com data e hora, inspeções, stock e relatórios.">
-<meta name="theme-color" content="#0E1A2B">
+<title>Prometeus 360 Pro</title>
+<meta name="description" content="Prometeus 360 Pro — gestão de serviços de limpeza: plano de atividades, execução no terreno com fotos com data e hora, inspeções, stock e relatórios.">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#F3F5F9;--ink:#0E1A2B;--mut:#5D6878;--card:#fff;--line:#E2E7EF;--brand:#F26A2E;--brand2:#FFB23F;--navy:#0E1A2B;--navy2:#18283F;--ok:#178A5E;--okb:#E3F5EC;--warn:#B7790B;--warnb:#FFF4DC;--bad:#C93C3C;--badb:#FDE8E8;--r:16px}
+:root{--bg:#F3F5F9;--ink:#0C2233;--mut:#5D6878;--card:#fff;--line:#E2E7EF;--brand:#0077B6;--brand2:#00A8E0;--amber:#F0A92E;--navy:#003F63;--navy2:#0B5480;--ok:#178A5E;--okb:#E3F5EC;--warn:#B7790B;--warnb:#FFF4DC;--bad:#C93C3C;--badb:#FDE8E8;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 svg{display:block}
 #app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--navy);color:#fff}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(9px + env(safe-area-inset-top)) 14px 9px;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,63,99,.06)}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.brand .logo{width:34px;height:34px;flex:none}
+.lock{display:inline-flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1}.lock img{display:block;height:28px;width:auto}.lock b{font-size:10.5px;font-weight:900;letter-spacing:3px;color:#fff;margin-top:3px;padding:2px 5px 2px 8px;border-radius:5px;background:linear-gradient(90deg,var(--brand),var(--brand2))}.lock.card{background:#fff;padding:14px 18px 12px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.lock.big img{height:52px}.lock.big b{font-size:17px;letter-spacing:5px;padding:3px 10px;margin-top:6px}
+.tag{font-size:11px;color:var(--mut);font-weight:600;line-height:1.3;flex:1;min-width:0;padding-left:4px}@media(max-width:350px){.tag{display:none}}
 .brand b{display:block;font-size:17px;letter-spacing:.2px}.brand b em{font-style:normal;color:var(--brand2)}
 .brand small{display:block;color:#A9B4C4;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sync{width:36px;height:36px;border-radius:50%;border:0;background:var(--navy2);color:#7F8DA3;display:grid;place-items:center;position:relative}
-.sync svg{width:18px;height:18px}.sync.ok{color:#5FD6A0}.sync.err{color:#FF8A7A}.sync.local{color:#A9B4C4}
+.sync{width:36px;height:36px;border-radius:50%;border:0;background:#EEF4F8;color:#8A96A6;display:grid;place-items:center;position:relative}
+.sync svg{width:18px;height:18px}.sync.ok{color:var(--ok)}.sync.err{color:var(--bad)}.sync.local{color:#8A96A6}
 .sync.busy svg{animation:spin 1s linear infinite;color:var(--brand2)}
 .sync .n{position:absolute;top:-3px;right:-3px;background:var(--brand);color:#fff;border-radius:9px;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;font-weight:700}
 @keyframes spin{to{transform:rotate(360deg)}}
-.me{width:36px;height:36px;border-radius:50%;border:2px solid var(--brand);background:#fff;color:var(--navy);font-weight:800;font-size:13px}
+.me{width:36px;height:36px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-weight:800;font-size:13px}
 main{padding:14px}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 .nav div{display:flex;max-width:760px;width:100%}
@@ -76,7 +77,7 @@ h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--m
 .srow .q{text-align:right;font-weight:700;font-size:13px}
 .pbar{height:8px;border-radius:5px;background:#EDF0F5;overflow:hidden;position:relative}
 .pbar i{display:block;height:100%;border-radius:5px;background:var(--ok)}
-.pbar i.w{background:var(--brand2)}.pbar i.b{background:var(--bad)}
+.pbar i.w{background:var(--amber)}.pbar i.b{background:var(--bad)}
 .pbl{font-size:11.5px;font-weight:700;margin-top:3px;text-align:right}
 .trend{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .trend svg{width:100%;height:auto}
@@ -103,16 +104,16 @@ h3.sec{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--m
 .acard small{color:var(--mut);font-size:12.5px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .acard small svg{width:13px;height:13px}
 .acard .chip{position:absolute;right:10px;top:12px}
-.acard.mine{border-color:#F6B897;box-shadow:0 0 0 2px #FDE7DA}
+.acard.mine{border-color:#8FD3F0;box-shadow:0 0 0 2px #DDF3FC}
 .chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 9px;background:#EDF0F5;color:var(--mut)}
-.chip.ok{background:var(--okb);color:var(--ok)}.chip.warn{background:var(--warnb);color:var(--warn)}.chip.bad{background:var(--badb);color:var(--bad)}.chip.br{background:#FDE7DA;color:#B4471A}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.warn{background:var(--warnb);color:var(--warn)}.chip.bad{background:var(--badb);color:var(--bad)}.chip.br{background:#DDF3FC;color:#005A85}
 .scan{width:100%;background:var(--navy);margin:2px 0 4px}
 .sumring{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:8px 0 2px}
 .sumring b{font-size:16px;display:block}.sumring small{color:var(--mut)}
 .back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mut);font-weight:600;padding:4px 0;margin-bottom:6px}
 .back svg{width:18px;height:18px}
 .ahead{background:var(--navy);color:#fff;border-radius:var(--r);padding:15px;margin-bottom:12px;position:relative;overflow:hidden}
-.ahead:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,46,.45),transparent 70%)}
+.ahead:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,224,.5),transparent 70%)}
 .ahead small{color:#A9B4C4;display:block}
 .ahead h2{margin:2px 0 6px;font-size:21px}
 .ahead .pbar{background:rgba(255,255,255,.15);margin-top:10px}
@@ -142,9 +143,9 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12p
 .sc button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--mut)}
 .sc button.na{flex:1.3;font-size:12px}
 .sc button.on{color:#fff;border-color:transparent}
-.sc button.on.v1,.sc button.on.v2{background:var(--bad)}.sc button.on.v3{background:var(--brand2)}.sc button.on.v4,.sc button.on.v5{background:var(--ok)}.sc button.on.na{background:#8A94A3}
+.sc button.on.v1,.sc button.on.v2{background:var(--bad)}.sc button.on.v3{background:var(--amber)}.sc button.on.v4,.sc button.on.v5{background:var(--ok)}.sc button.on.na{background:#8A94A3}
 .li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;width:100%;text-align:left}
-.li .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none;background:#FDE7DA;color:#B4471A}
+.li .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none;background:#DDF3FC;color:#005A85}
 .li .av svg{width:20px;height:20px}
 .li .tx{flex:1;min-width:0}
 .li .tx b{display:block;font-weight:600}
@@ -165,9 +166,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12p
 .thumbs button{width:58px;height:58px;border-radius:9px;overflow:hidden;border:0;padding:0;position:relative}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .menu .li{cursor:pointer}
-.welcome{min-height:100vh;background:radial-gradient(120% 70% at 80% 0%,#2A3D5E 0%,var(--navy) 55%);color:#fff;padding:calc(40px + env(safe-area-inset-top)) 22px 30px;display:flex;flex-direction:column}
-.welcome .logo{width:84px;height:84px;margin-bottom:18px}
-.welcome h1{font-size:38px;margin:0;letter-spacing:-.5px}.welcome h1 em{font-style:normal;color:var(--brand2)}
+.welcome{min-height:100vh;background:radial-gradient(120% 70% at 85% 0%,#0B6FA3 0%,var(--navy) 58%);color:#fff;padding:calc(40px + env(safe-area-inset-top)) 22px 30px;display:flex;flex-direction:column}
+.welcome .lock{align-self:flex-start;margin-bottom:26px}.mkt{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.4px;max-width:520px}.mkt span{color:#7FD6F5}.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}.pillrow i{font-style:normal;font-size:12px;font-weight:700;border:1px solid rgba(127,214,245,.45);color:#BFE6F7;border-radius:20px;padding:4px 10px}
+.mktband{background:linear-gradient(110deg,var(--navy) 0%,#0B6FA3 100%);color:#fff;border-radius:var(--r);padding:14px 15px;margin:4px 0 12px;position:relative;overflow:hidden}.mktband b{display:block;font-size:16px}.mktband small{color:#BFE6F7;font-size:12.5px}.mktband:after{content:"";position:absolute;right:-30px;bottom:-50px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(0,168,224,.25)}
+
 .welcome p{color:#C3CCD9;font-size:16px;max-width:460px}
 .welcome .feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 26px;max-width:480px}
 .welcome .feat div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:13px;color:#DCE3EC}
@@ -192,7 +194,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12p
 .qrc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;break-inside:avoid}
 .qrc svg{width:100%;height:auto;max-width:180px;margin:0 auto}
 .qrc b{display:block;margin-top:6px;font-size:14px}.qrc small{color:var(--mut);font-size:12px}
-.qrc .bd{font-size:10px;color:var(--brand);font-weight:800;letter-spacing:.6px}
+.qrc .bd img{height:18px;margin:0 auto 4px}.qrc .bd{font-size:10px;color:var(--brand);font-weight:900;letter-spacing:2px}
 .wd{display:flex;gap:5px}
 .wd button{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12.5px;color:var(--mut)}
 .wd button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -201,8 +203,8 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12p
 details.more{margin-top:14px}
 details.more summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:13.5px;padding:6px 2px}
 .report{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:22px 20px;font-size:13.5px}
-.report .rh{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:6px}
-.report .rh .logo{width:56px;height:56px;flex:none}
+.report .rh{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--brand2);padding-bottom:14px;margin-bottom:6px}
+.report .rh .lock img{height:40px}
 .report h1{font-size:20px;margin:0}
 .report .rh p{margin:2px 0;color:var(--mut)}
 .report h2{font-size:15px;margin:22px 0 8px;color:var(--navy);border-left:4px solid var(--brand);padding-left:8px}
@@ -226,7 +228,7 @@ details.more summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:1
 .plan-a .t span{flex:1}
 .plan-a .t small{color:var(--mut);font-size:12px;display:block}
 .fq{font-size:11px;font-weight:800;border-radius:7px;padding:2px 7px;flex:none}
-.fq.D{background:#E6EEFB;color:#2756A8}.fq.S{background:#FDE7DA;color:#B4471A}.fq.M{background:#EDE6FB;color:#6338B4}.fq.T{background:#E3F5EC;color:var(--ok)}
+.fq.D{background:#E6EEFB;color:#2756A8}.fq.S{background:#FFF1D6;color:#8A5A06}.fq.M{background:#EDE6FB;color:#6338B4}.fq.T{background:#E3F5EC;color:var(--ok)}
 .hint{font-size:12.5px;color:var(--mut);margin:6px 2px}
 .noprint{}
 @media print{
@@ -312,7 +314,8 @@ const I={
   dl:sv('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'),
   copy:sv('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')
 };
-const LOGO=`<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26A2E"/><stop offset="1" stop-color="#FFC247"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="none" stroke="url(#lgP)" stroke-width="3" stroke-linecap="round" stroke-dasharray="112 20" transform="rotate(-62 24 24)"/><path d="M24.5 8.5c1.6 6.2 9 9.6 9 17.8a9.5 9.5 0 0 1-19 0c0-4.3 2.2-6.9 4.4-8.6-.2 3.2.9 5.4 3 6.6-1-6.4.3-11.6 2.6-15.8z" fill="url(#lgP)"/><path d="M24 26c1 2.6 3.6 3.6 3.6 6.4a3.6 3.6 0 0 1-7.2 0c0-2.3 2.2-3.6 3.6-6.4z" fill="#fff" opacity=".9"/></svg>`;
+const MKT={t:'Cobertura nacional. Limpeza de excelência. Inovação em cada detalhe.',s:'Mais de 30 anos e presença nas 21 províncias — agora com cada tarefa, foto e inspeção registadas em tempo real.'};
+const LOCK=(v='')=>`<span class="lock ${v}"><img src="logo-prometeus.png" alt="Prometeus — Soluções de Higiene"><b>PRO</b></span>`;
 
 /* ================= Dados locais + sincronização ================= */
 let WS=null, ME=null, ROLE=null, VER=0, DEEP=null;
@@ -435,13 +438,13 @@ function stamp(x,w,h,o){
   if(o.old)L1.push({t:'⚠ Imagem da galeria — original de '+fmtDT(o.old),b:.85,w:700,c:'#FFC83D'});
   const lh=fs*1.42;const bh=L1.reduce((a,l)=>a+lh*l.b,0)+fs*1.4;
   const g=x.createLinearGradient(0,h-bh-fs*2.5,0,h);g.addColorStop(0,'rgba(8,14,24,0)');g.addColorStop(.3,'rgba(8,14,24,.6)');g.addColorStop(1,'rgba(8,14,24,.88)');x.fillStyle=g;x.fillRect(0,h-bh-fs*2.5,w,bh+fs*2.5);
-  x.fillStyle='#F26A2E';x.fillRect(fs*.8,h-bh+fs*.2,fs*.28,bh-fs*1.3);
+  x.fillStyle='#00A8E0';x.fillRect(fs*.8,h-bh+fs*.2,fs*.28,bh-fs*1.3);
   let y=h-bh+fs*1.2;x.textBaseline='alphabetic';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=4;
   L1.forEach(l=>{x.font=`${l.w} ${Math.round(fs*l.b)}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;x.fillStyle=l.c||'#fff';x.fillText(l.t,fs*1.55,y);y+=lh*l.b});
   x.shadowBlur=0;
   const tag=o.lbl.toUpperCase();x.font=`800 ${Math.round(fs*.95)}px system-ui,sans-serif`;const tw=x.measureText(tag).width;
-  x.fillStyle=o.lbl==='Depois'?'#178A5E':'#F26A2E';rr(x,fs*.8,fs*.8,tw+fs*1.3,fs*1.85,fs*.45);x.fill();x.fillStyle='#fff';x.fillText(tag,fs*1.45,fs*.8+fs*1.28);
-  const br='PROMETEUS 360';x.font=`800 ${Math.round(fs*.8)}px system-ui,sans-serif`;const bw=x.measureText(br).width;x.fillStyle='rgba(8,14,24,.55)';rr(x,w-bw-fs*2,fs*.8,bw+fs*1.2,fs*1.6,fs*.4);x.fill();x.fillStyle='#FFC247';x.fillText(br,w-bw-fs*1.4,fs*.8+fs*1.1);
+  x.fillStyle=o.lbl==='Depois'?'#178A5E':'#0077B6';rr(x,fs*.8,fs*.8,tw+fs*1.3,fs*1.85,fs*.45);x.fill();x.fillStyle='#fff';x.fillText(tag,fs*1.45,fs*.8+fs*1.28);
+  const br='PROMETEUS PRO';x.font=`800 ${Math.round(fs*.8)}px system-ui,sans-serif`;const bw=x.measureText(br).width;x.fillStyle='rgba(8,14,24,.55)';rr(x,w-bw-fs*2,fs*.8,bw+fs*1.2,fs*1.6,fs*.4);x.fill();x.fillStyle='#7FD6F5';x.fillText(br,w-bw-fs*1.4,fs*.8+fs*1.1);
 }
 async function processFoto(file,fromGal){
   const ctx=camCtx;camCtx=null;if(!file||!ctx)return;
@@ -497,7 +500,7 @@ function render(){
   if(DEEP){const a=G('area',DEEP);DEEP=null;if(a){ui.tab=R.tabs.includes('hoje')?'hoje':ui.tab;ui.date=today();ui.v={n:'area',a:{id:a.id}};history.replaceState(ui.v,'',APP_URL)}}
   const v=ui.v||{n:ui.tab,a:{}};let body;
   try{body=(V[v.n]||V[ui.tab])(v.a||{})}catch(e){console.error(e);body=`<div class="empty">Ocorreu um erro: ${esc(e.message)}</div>`}
-  app.innerHTML=`<header class="top"><div class="brand">${LOGO}<div><b>Prometeus <em>360</em></b><small>${esc(CFG().cliente||'')}${isLocal()?' · modo local':''}</small></div></div><button class="sync ${syncState}" data-a="syncnow" aria-label="Sincronizar">${I.sync}</button><button class="me" data-a="tab" data-t="mais" aria-label="Perfil">${esc(ini(u.nome))}</button></header><main id="main">${body}</main>
+  app.innerHTML=`<header class="top"><div class="brand">${LOCK()}<div class="tag">${isLocal()?'Modo local<br>':''}Cobertura · Limpeza<br>Inovação</div></div><button class="sync ${syncState}" data-a="syncnow" aria-label="Sincronizar">${I.sync}</button><button class="me" data-a="tab" data-t="mais" aria-label="Perfil">${esc(ini(u.nome))}</button></header><main id="main">${body}</main>
   <nav class="nav"><div>${R.tabs.map(t=>`<button class="${ui.tab===t?'on':''}" data-a="tab" data-t="${t}">${I[t]||''}<span>${TABN[t]}</span></button>`).join('')}</div></nav>`;
   setSync(syncState);updBadge();afterRender();
 }
@@ -509,33 +512,35 @@ const monthBar=(y,m)=>{const n=new Date();const fut=y>n.getFullYear()||(y===n.ge
 const siteChips=()=>`<div class="chips"><button class="${!ui.site?'on':''}" data-a="site" data-s="">Todos os sítios</button>${sites().map(s=>`<button class="${ui.site===s.id?'on':''}" data-a="site" data-s="${s.id}">${esc(s.nome)}</button>`).join('')}</div>`;
 const pbar=(v,meta)=>{const c=v==null?'':v>=meta?'':v>=meta-10?'w':'b';return`<div><div class="pbar"><i class="${c}" style="width:${Math.max(0,Math.min(100,v||0))}%"></i></div><div class="pbl ${v==null?'':v>=meta?'ok-t':'bad-t'}">${pct(v)}</div></div>`};
 function kcard(lbl,v,meta,sub,act){const okk=v==null?null:v>=meta;return`<${act?'button':'div'} class="kc" ${act||''}><small>${lbl}</small><b class="${okk===false?'bad-t':''}">${pct(v)}</b><span>${sub}</span>${okk==null?'':`<span class="meta ${okk?'ok':'bad'}">meta ${meta}%</span>`}</${act?'button':'div'}>`}
-function ring(p,size=58){const r=(size-8)/2,c=2*Math.PI*r,o=c*(1-Math.min(100,p||0)/100);return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EDF0F5" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p>=100?'#178A5E':'#F26A2E'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size/4.2}" font-weight="800" fill="#0E1A2B">${Math.round(p||0)}%</text></svg>`}
+function ring(p,size=58){const r=(size-8)/2,c=2*Math.PI*r,o=c*(1-Math.min(100,p||0)/100);return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EDF0F5" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p>=100?'#178A5E':'#00A8E0'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${size/4.2}" font-weight="800" fill="#0C2233">${Math.round(p||0)}%</text></svg>`}
 function trend(days,meta){if(!days.length)return`<div class="empty">Sem dias com tarefas planeadas neste período.</div>`;
   const W=680,H=170,pl=30,pb=22,bw=Math.min(42,(W-pl-6)/days.length);const y=v=>8+(H-pb-8)*(1-v/100);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Execução diária do plano">`;
   [0,50,100].forEach(v=>s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#EDF0F5"/><text x="${pl-5}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#8792A2">${v}</text>`);
-  days.forEach((d,i)=>{const x=pl+i*bw+bw*.15,h=(H-pb-8)*d.p/100;s+=`<rect x="${x}" y="${y(d.p)}" width="${bw*.7}" height="${Math.max(1,h)}" rx="${Math.min(4,bw*.2)}" fill="${d.p>=meta?'#178A5E':d.p>=meta-10?'#FFB23F':'#C93C3C'}"><title>${fmtD(d.ds)}: ${Math.round(d.p)}%</title></rect>`;if(days.length<=16||i%2===0)s+=`<text x="${x+bw*.35}" y="${H-6}" text-anchor="middle" font-size="10" fill="#8792A2">${d.d}</text>`});
+  days.forEach((d,i)=>{const x=pl+i*bw+bw*.15,h=(H-pb-8)*d.p/100;s+=`<rect x="${x}" y="${y(d.p)}" width="${bw*.7}" height="${Math.max(1,h)}" rx="${Math.min(4,bw*.2)}" fill="${d.p>=meta?'#178A5E':d.p>=meta-10?'#F0A92E':'#C93C3C'}"><title>${fmtD(d.ds)}: ${Math.round(d.p)}%</title></rect>`;if(days.length<=16||i%2===0)s+=`<text x="${x+bw*.35}" y="${H-6}" text-anchor="middle" font-size="10" fill="#8792A2">${d.d}</text>`});
   s+=`<line x1="${pl}" x2="${W}" y1="${y(meta)}" y2="${y(meta)}" stroke="#0E1A2B" stroke-dasharray="4 4" opacity=".5"/><text x="${W-2}" y="${y(meta)-4}" text-anchor="end" font-size="10" fill="#0E1A2B" font-weight="700">meta ${meta}%</text></svg>`;return s}
 const back=(lbl,act='back')=>`<button class="back" data-a="${act}">${I.back}${esc(lbl)}</button>`;
 const areaOpts=(sel,sid)=>sites().filter(s=>!sid||s.id===sid).map(s=>`<optgroup label="${esc(s.nome)}">${areasOf(s.id).map(a=>`<option value="${a.id}" ${a.id===sel?'selected':''}>${esc(a.nome)} (${esc(a.cod||'')})</option>`).join('')}</optgroup>`).join('');
 
 /* ================= Ecrãs: entrada ================= */
-V.welcome=()=>`<div class="welcome">${LOGO}<h1>Prometeus <em>360</em></h1>
-<p>Gestão de serviços de limpeza, de ponta a ponta: plano de atividades, execução no terreno com <b>fotos com data e hora</b>, inspeções, stock e relatório mensal para o cliente.</p>
+V.welcome=()=>`<div class="welcome">${LOCK('big card')}
+<h1 class="mkt">Cobertura nacional.<br>Limpeza de excelência.<br><span>Inovação em cada detalhe.</span></h1>
+<div class="pillrow"><i>+30 anos</i><i>21 províncias</i><i>ISO 9001 · 14001 · 45001</i></div>
+<p>Com o <b>Prometeus Pro</b>, cada serviço fica visível de ponta a ponta: plano de atividades, execução no terreno com <b>fotos com data e hora</b>, inspeções, stock e relatório mensal para o cliente.</p>
 <div class="feat"><div>📋 Plano por sítio e área</div><div>📷 Fotos carimbadas</div><div>✅ Inspeções e NC</div><div>📦 Stock, EPI e fardas</div><div>📊 KPI e risco de penalização</div><div>📄 Relatório mensal</div></div>
 <form data-s="join"><label for="wcode">Código do espaço de trabalho</label><input id="wcode" name="code" type="text" value="${DEMO}" autocomplete="off" autocapitalize="characters" required>
 <button class="btn wide" type="submit">Entrar</button></form>
 <button class="alt" data-a="local">Experimentar sem internet (dados só neste dispositivo)</button>
-<footer>Versão de demonstração com dados fictícios · <a href="https://github.com/vitormsgoncalves/prometeus-360" style="color:#A9B4C4">código no GitHub</a></footer></div>`;
+<footer>Prometeus Pro · versão de demonstração com dados fictícios · <a href="https://github.com/vitormsgoncalves/prometeus-360" style="color:#A9B4C4">código no GitHub</a></footer></div>`;
 V.pick=()=>{const us=L('user');const by=r=>us.filter(u=>u.papel===r);
   const body=!us.length?(sync.busy||syncState==='busy'?`<div class="empty">A carregar o espaço de trabalho…</div>`:`<div class="card"><b>Espaço sem utilizadores.</b><p class="sub">Crie o primeiro gestor de contrato.</p><form data-s="firstuser"><input type="text" name="nome" placeholder="Nome" required><button class="btn wide">Criar e entrar</button></form></div>`)
   :Object.keys(ROLES).filter(r=>by(r).length).map(r=>`<h3 class="sec">${ROLES[r].n}</h3>${by(r).map(u=>`<button class="li" data-a="iam" data-id="${u.id}"><span class="av">${esc(ini(u.nome))}</span><span class="tx"><b>${esc(u.nome)}</b><small>${u.site?esc(siteN(u.site)):ROLES[r].n}</small></span></button>`).join('')}`).join('');
-  return`<div class="pick"><div class="row" style="justify-content:space-between"><div class="brand" style="color:var(--ink)">${LOGO}<div><b>Prometeus <em style="color:var(--brand)">360</em></b><small style="color:var(--mut)">${esc(WS)}</small></div></div><button class="btn ghost" data-a="leave">Sair</button></div>
-  <h2 class="tt" style="margin-top:18px">Quem está a usar?</h2><p class="sub">Na demonstração pode experimentar cada perfil. Em produção cada pessoa entra com a sua conta.</p>${body}</div>`};
+  return`<div class="pick"><div class="row" style="justify-content:space-between"><div class="brand" style="color:var(--ink)">${LOCK()}<small style="color:var(--mut);margin-left:6px">${esc(WS)}</small></div><button class="btn ghost" data-a="leave">Sair</button></div>
+  <div class="mktband" style="margin-top:16px"><b>${MKT.t}</b><small>${MKT.s}</small></div><h2 class="tt">Quem está a usar?</h2><p class="sub">Na demonstração pode experimentar cada perfil. Em produção cada pessoa entra com a sua conta.</p>${body}</div>`};
 
 /* ================= Painel ================= */
 V.painel=()=>{const[y,m]=curYM();const k=kpis(y,m,ui.site),r=risco(k),M=metas();const fotos=allFotos().filter(x=>!ui.site||area(x.area).site===ui.site).slice(0,12);
-  return`${monthBar(y,m)}${siteChips()}
+  return`<div class="mktband"><b>${MKT.t}</b><small>${esc(CFG().cliente||'')} · ${MKT.s}</small></div>${monthBar(y,m)}${siteChips()}
   <div class="risk r${r.lvl}"><div class="ic">${r.lvl?I.ocorr:I.check}</div><div><b>${['Dentro do nível de serviço','Atenção ao nível de serviço','Risco de penalização'][r.lvl]}</b><small>${r.lvl?'Abaixo da meta: '+esc(r.f.join(', ')):'Todas as metas cumpridas neste período.'}</small></div></div>
   <div class="kgrid">
   ${kcard('Execução do plano',k.exec,M.exec,`${k.done} de ${k.exp} tarefas`,ROLE!=='cli'?'data-a="tab" data-t="hoje"':'')}
@@ -576,7 +581,7 @@ V.area=({id})=>{const a=G('area',id);if(!a)return back('Voltar')+'<div class="em
   return`${back('Voltar')}
   <div class="ahead"><small>${esc(siteN(a.site))} · ${esc(a.cod||'')}</small><h2>${esc(a.nome)}</h2>
   <div class="meta2"><span>📅 ${DSEM[D.getDay()]} ${fmtD(d)}</span><span>👤 ${esc(uname(a.resp))}</span>${ex&&ex.ini?`<span>▶ início ${fmtT(ex.ini)}</span>`:''}${ex&&ex.fim?`<span>■ fim ${fmtT(ex.fim)}</span>`:''}</div>
-  <div class="pbar"><i style="width:${ex&&ex.fim?100:p}%;background:${ex&&ex.fim?'#5FD6A0':'#FFB23F'}"></i></div></div>
+  <div class="pbar"><i style="width:${ex&&ex.fim?100:p}%;background:${ex&&ex.fim?'#5FD6A0':'#00A8E0'}"></i></div></div>
   <h3 class="sec">Tarefas de hoje (${done}/${du.length})</h3>
   ${du.length?du.map(t=>{const on=ex&&ex.done&&ex.done[t.id];return`<label class="task ${on?'on':''} ${edit?'':'dis'}"><input type="checkbox" data-f="tk" data-id="${t.id}" ${on?'checked':''} ${edit?'':'disabled'}><span class="tb"></span><div><b>${esc(t.nome)}</b><small>${FREQ[t.freq]}${t.mats?` · <strong>${esc(t.mats)}</strong>`:''}</small>${on?`<em>✓ ${fmtT(on)} · ${esc(uname((ex.doneBy||{})[t.id]||ex.by))}</em>`:''}</div></label>`}).join(''):'<div class="empty">Sem tarefas programadas para este dia.</div>'}
   <h3 class="sec">Fotos com data e hora</h3>
@@ -672,7 +677,7 @@ V.rel=()=>{const[y,m]=curYM();const ym=y+'-'+pad(m+1);const k=kpis(y,m,''),r=ris
   const cons={};L('mov').filter(mv=>mv.delta<0&&ymd(new Date(mv.ts)).startsWith(ym)).forEach(mv=>cons[mv.stock]=(cons[mv.stock]||0)-mv.delta);
   const fotos=allFotos().filter(x=>ymd(new Date(x.f.ts)).startsWith(ym)).slice(0,12);
   return`<div class="rtools noprint">${monthBar(y,m)}<button class="btn dark" data-a="print">${I.print} PDF</button></div>
-  <article class="report"><div class="rh">${LOGO}<div><h1>Relatório mensal de serviço — ${MESES[m]} ${y}</h1><p>${esc(c.cliente||'')} · ${esc(c.contrato||'')}</p><p>Prestador: ${esc(c.empresa||'Prometeus')} · emitido a ${fmtDT(Date.now())}</p></div></div>
+  <article class="report"><div class="rh">${LOCK()}<div><h1>Relatório mensal de serviço — ${MESES[m]} ${y}</h1><p>${esc(c.cliente||'')} · ${esc(c.contrato||'')}</p><p>Prestador: ${esc(c.empresa||'Prometeus')} · emitido a ${fmtDT(Date.now())}</p></div></div>
   <h2>1. Resumo do nível de serviço</h2>
   <p><b class="${['ok-t','warn-t','bad-t'][r.lvl]}">${['Dentro do nível de serviço','Atenção ao nível de serviço','Risco de penalização'][r.lvl]}</b>${r.lvl?' — abaixo da meta: '+esc(r.f.join(', ')):''}</p>
   <table><tr><th>Indicador</th><th class="n">Resultado</th><th class="n">Meta</th><th>Estado</th></tr>
@@ -692,7 +697,7 @@ V.rel=()=>{const[y,m]=curYM();const ym=y+'-'+pad(m+1);const k=kpis(y,m,''),r=ris
   <table><tr><th>Artigo</th><th class="n">Consumo no mês</th><th class="n">Stock atual</th><th class="n">Mínimo</th></tr>${L('stock').sort((a,b)=>a.cat.localeCompare(b.cat)||a.nome.localeCompare(b.nome)).map(s=>`<tr><td>${esc(s.nome)} <small>(${esc(s.cat)})</small></td><td class="n">${cons[s.id]||0} ${esc(s.un)}</td><td class="n ${qty(s)<s.min?'bad-t':''}">${qty(s)}</td><td class="n">${s.min}</td></tr>`).join('')}</table>
   ${low.length?`<p><b>A repor:</b> ${low.map(s=>esc(s.nome)).join(', ')}.</p>`:''}
   <h2>8. Registo fotográfico (amostra)</h2>${fotos.length?`<div class="grid3">${fotos.map(x=>`<div><img src="${esc(x.f.url||x.f.th)}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover"><div class="pcap">${fmtDT(x.f.ts)} · ${esc(x.f.lbl)}<br>${esc(area(x.area).nome)}</div></div>`).join('')}</div>`:'<p>Sem fotos neste mês.</p>'}
-  <div class="sig"><div>Pelo prestador — Gestor de contrato</div><div>Pelo cliente — Representante</div></div></article>`};
+  <div class="sig"><div>Pelo prestador — Gestor de contrato</div><div>Pelo cliente — Representante</div></div><p class="hint" style="text-align:center;margin-top:22px">Prometeus Pro · ${MKT.t}</p></article>`};
 
 /* ================= Plano de atividades ================= */
 V.plano=()=>{const sid=ui.psite||(sites()[0]||{}).id;const s=G('site',sid);
@@ -717,7 +722,7 @@ V.areaForm=({id,site})=>{const a=id?G('area',id):{site,nome:'',resp:''};if(!a)re
   <button class="btn wide">Gravar</button></form>${id?`<button class="btn wide sec2" style="color:var(--bad)" data-a="delarea" data-id="${id}">Apagar área</button>`:''}`};
 V.siteForm=()=>`${back('Voltar')}<h2 class="tt">Novo sítio</h2><form data-s="site"><label class="f">Nome</label><input type="text" name="nome" required placeholder="Ex.: Escritórios — Baixa"><label class="f">Sigla (3 letras, usada nos códigos das áreas)</label><input type="text" name="sigla" maxlength="4" required placeholder="BXA"><button class="btn wide">Gravar</button></form>`;
 V.qr=({site})=>{const s=G('site',site);return`<div class="noprint">${back('Voltar')}<h2 class="tt">QR das áreas — ${esc(s?s.nome:'')}</h2><p class="sub">Imprima e cole à entrada de cada área. Ao ler com a câmara do telemóvel, a app abre diretamente nessa área.</p><button class="btn wide dark" data-a="print" style="margin-bottom:12px">${I.print} Imprimir</button></div>
-  <div class="qrgrid">${areasOf(site).map(a=>`<div class="qrc"><div class="bd">PROMETEUS 360</div><div data-qr="${esc(APP_URL+'?w='+encodeURIComponent(WS)+'&a='+encodeURIComponent(a.id))}"></div><b>${esc(a.nome)}</b><small>${esc(s.nome)} · código ${esc(a.cod||'')}</small></div>`).join('')}</div>`};
+  <div class="qrgrid">${areasOf(site).map(a=>`<div class="qrc"><div class="bd"><img src="logo-prometeus.png" alt="Prometeus">PRO</div><div data-qr="${esc(APP_URL+'?w='+encodeURIComponent(WS)+'&a='+encodeURIComponent(a.id))}"></div><b>${esc(a.nome)}</b><small>${esc(s.nome)} · código ${esc(a.cod||'')}</small></div>`).join('')}</div>`};
 
 /* ================= Mais / definições ================= */
 V.mais=()=>{const u=me();const it=(v,ic,t,s,extra='')=>`<button class="li" data-a="go" data-v="${v}" ${extra}><span class="av">${I[ic]}</span><span class="tx"><b>${t}</b><small>${s}</small></span></button>`;
@@ -732,7 +737,7 @@ V.mais=()=>{const u=me();const it=(v,ic,t,s,extra='')=>`<button class="li" data-
   ${installEvt?`<button class="btn wide dark" data-a="install">${I.dl} Instalar a app no telemóvel</button>`:''}
   ${isLocal()?`<button class="btn wide sec2" data-a="reseed">Repor dados de demonstração</button>`:''}
   <button class="btn wide sec2" data-a="leave">${I.out} Sair do espaço de trabalho</button>
-  <p class="hint" style="text-align:center;margin-top:18px">Prometeus 360 · versão de demonstração · dados fictícios</p>`};
+  <div class="mktband" style="margin-top:18px"><b>${MKT.t}</b><small>${MKT.s}</small></div><p class="hint" style="text-align:center">Prometeus Pro · versão de demonstração · dados fictícios</p>`};
 V.cfg=()=>{const c=CFG(),M=metas(),wd=WD();return`${back('Mais','tabmais')}<h2 class="tt">Metas e dias de trabalho</h2><form data-s="cfg">
   <label class="f">Cliente</label><input type="text" name="cliente" value="${esc(c.cliente||'')}"><label class="f">Contrato</label><input type="text" name="contrato" value="${esc(c.contrato||'')}">
   <h3 class="sec">Metas do nível de serviço</h3>

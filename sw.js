@@ -1,5 +1,5 @@
-const C='p360-v3';
-const SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','vendor/supabase.js','vendor/qrcode.js'];
+const C='p360-v5';
+const SHELL=['./','index.html','manifest.webmanifest','favicon.png','logo-prometeus.png','icon-maskable.png','icon-192.png','icon-512.png','vendor/supabase.js','vendor/qrcode.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;

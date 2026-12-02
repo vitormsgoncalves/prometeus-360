@@ -1,6 +1,6 @@
-# Prometeus 360
+# Prometeus 360 Pro
 
-**Gestão de serviços de limpeza, de ponta a ponta.** Uma app web (PWA) que funciona no telemóvel, no tablet e no computador, mesmo sem rede.
+**Cobertura nacional. Limpeza de excelência. Inovação em cada detalhe.** Gestão de serviços de limpeza, de ponta a ponta. Uma app web (PWA) que funciona no telemóvel, no tablet e no computador, mesmo sem rede.
 
 👉 **Abrir a demonstração:** https://vitormsgoncalves.github.io/prometeus-360/
 Código do espaço de demonstração: `PROMETEUS-DEMO`
