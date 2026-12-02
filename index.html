@@ -282,7 +282,7 @@ const fmtD=s=>{const d=typeof s==='string'?parseD(s):new Date(s);return pad(d.ge
 const fmtT=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const fmtDT=t=>fmtD(t)+' '+fmtT(t);
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-const pct=v=>v==null?'—':Math.round(v)+'%';
+const pct=v=>v==null?'—':(v>=99.95?'100':String(Math.round(v*10)/10).replace('.',','))+'%';
 const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const dur=ms=>{const h=Math.round(ms/36e5);return h<48?h+' h':Math.round(h/24)+' dias'};
 function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
@@ -403,7 +403,7 @@ const areasOf=sid=>L('area').filter(a=>!sid||a.site===sid).sort((x,y)=>(x.ord||0
 const sites=()=>L('site').sort((x,y)=>(x.ord||0)-(y.ord||0));
 function aStat(aid,ds){const du=dueActs(aid,parseD(ds));const ex=execOf(aid,ds);const done=ex?du.filter(t=>ex.done&&ex.done[t.id]).length:0;
   const st=!du.length&&!ex?'na':ex&&ex.fim?'done':done||(ex&&(ex.fotos||[]).length)?'prog':'todo';return{due:du.length,done,ex,st,p:du.length?done/du.length*100:(ex&&ex.fim?100:0)}}
-function curYM(){if(!ui.ym){const n=new Date();ui.ym=[n.getFullYear(),n.getMonth()]}return ui.ym}
+function curYM(){if(!ui.ym){const n=new Date();ui.ym=n.getDate()<=5?(n.getMonth()?[n.getFullYear(),n.getMonth()-1]:[n.getFullYear()-1,11]):[n.getFullYear(),n.getMonth()]}return ui.ym}
 function kpis(y,m,sid){
   const ym=y+'-'+pad(m+1),now=new Date(),last=new Date(y,m+1,0);const end=last<now?last.getDate():(y===now.getFullYear()&&m===now.getMonth()?Math.max(1,now.getDate()-1):0);
   const ar=areasOf(sid),aset=new Set(ar.map(a=>a.id));let exp=0,done=0;const days=[];
